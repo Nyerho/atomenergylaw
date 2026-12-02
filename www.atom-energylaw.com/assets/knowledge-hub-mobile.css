@@ -1,0 +1,18 @@
+/* Keep the Knowledge Hub dropdown closed by default on touch-sized layouts. */
+@media (max-width: 991px) {
+  .nav-item-dropdown:not(.is-open) > .nav-dropdown {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: none !important;
+  }
+
+  .nav-item-dropdown.is-open > .nav-dropdown {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+}

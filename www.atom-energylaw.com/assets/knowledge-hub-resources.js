@@ -48,6 +48,19 @@
       .map((card) => card.dataset.year).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
     yearSelect.innerHTML = '<option value="all">All document years</option>' + years.map((year) => `<option value="${escapeHtml(year)}">${escapeHtml(year)}</option>`).join('');
   };
+  const sortResourceCards = () => {
+    if (!existingGrid) return;
+    const columns = [...existingGrid.children].map((column, index) => {
+      const year = column.querySelector('[data-resource-card]')?.dataset.year || '';
+      return { column, index, year: /^\d{4}$/.test(year) ? Number(year) : Number.NaN };
+    });
+    columns.sort((a, b) => {
+      if (Number.isFinite(a.year) && Number.isFinite(b.year) && a.year !== b.year) return b.year - a.year;
+      if (Number.isFinite(a.year) !== Number.isFinite(b.year)) return Number.isFinite(a.year) ? -1 : 1;
+      return a.index - b.index;
+    });
+    columns.forEach(({ column }) => existingGrid.appendChild(column));
+  };
   const applyFilters = () => {
     const query = (document.getElementById('resourceSearch')?.value || '').trim().toLowerCase();
     const category = document.getElementById('resourceCategory')?.value || 'all';
@@ -74,21 +87,33 @@
     element?.addEventListener(id === 'resourceSearch' ? 'input' : 'change', applyFilters);
   }
 
+  sortResourceCards();
+  addYearOptions();
+  applyFilters();
   fetch('assets/knowledge-hub/regulations.json', { cache: 'no-cache' })
     .then((response) => { if (!response.ok) throw new Error(`Catalog returned ${response.status}`); return response.json(); })
     .then((catalog) => {
       const documents = Array.isArray(catalog.documents) ? catalog.documents : [];
-      if (existingGrid) existingGrid.insertAdjacentHTML('beforeend', documents.map((item) => makeCard(item)).join(''));
+      const renderedFiles = new Set([...(existingGrid?.querySelectorAll('.resource-card a[href]') || [])].map((link) => link.getAttribute('href')));
+      const additions = documents.filter((item) => {
+        const file = safeFile(item.file);
+        if (!file || renderedFiles.has(file)) return false;
+        renderedFiles.add(file);
+        return true;
+      });
+      if (existingGrid) existingGrid.insertAdjacentHTML('beforeend', additions.map((item) => makeCard(item)).join(''));
+      sortResourceCards();
       if (regulationGrid) regulationGrid.remove();
       removeLegacyResourceUi();
-      if (status) status.textContent = `${documents.length} newly added regulatory documents`;
+      if (status) status.textContent = `${documents.length} regulations synchronized`;
       addYearOptions();
       applyFilters();
     })
     .catch((error) => {
       console.error('Could not load regulation catalog:', error);
-      if (status) status.textContent = 'New regulatory documents are temporarily unavailable; the existing library remains available.';
+      if (status) status.textContent = 'The published library remains available; the catalogue could not be refreshed.';
       removeLegacyResourceUi();
+      sortResourceCards();
       addYearOptions();
       applyFilters();
     });
