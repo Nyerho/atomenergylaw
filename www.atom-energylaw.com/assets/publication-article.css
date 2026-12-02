@@ -471,6 +471,9 @@ body.article-page {
     display: none;
   }
 
+}
+
+@media (max-width: 767px) {
   .article-reading-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -479,9 +482,7 @@ body.article-page {
     position: static;
     max-height: 330px;
   }
-}
 
-@media (max-width: 767px) {
   .article-hero-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.6rem;
