@@ -1,0 +1,65 @@
+/* Keep the collapsed primary navigation in one aligned row on mobile. */
+@media (max-width: 991.98px) {
+  .navbar-expand-lg > .container,
+  .navbar-expand-lg > .container-fluid {
+    flex-wrap: wrap;
+  }
+
+  .navbar-expand-lg .navbar-collapse {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .navbar-expand-lg .navbar-nav {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(0.1rem, 1.2vw, 0.4rem) !important;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0.25rem 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .navbar-expand-lg .navbar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navbar-expand-lg .navbar-nav > * {
+    flex: 0 0 auto;
+  }
+
+  .navbar-expand-lg .navbar-nav > .nav-link,
+  .navbar-expand-lg .navbar-nav > .nav-item > .nav-link,
+  .navbar-expand-lg .navbar-nav > .nav-item-dropdown > .nav-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    margin: 0 !important;
+    padding: 0.45rem 0.12rem !important;
+    font-size: clamp(0.58rem, 2.2vw, 0.74rem) !important;
+    line-height: 1.25;
+    letter-spacing: 0.025em !important;
+    white-space: nowrap;
+  }
+
+  .navbar-expand-lg .navbar-nav > .nav-item,
+  .navbar-expand-lg .navbar-nav > .nav-item-dropdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .navbar-expand-lg .navbar-nav > .nav-item-dropdown {
+    flex-direction: column;
+  }
+}
