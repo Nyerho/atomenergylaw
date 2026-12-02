@@ -52,17 +52,17 @@
   .publication-card .btn{margin-top:auto}
   .publication-card{position:relative;isolation:isolate}
   .publication-card .card-body h2{position:relative;z-index:3;transition:color .22s ease}
-  .publication-card:focus-within .card-body h2{color:#53e68a}
-  .publication-card .publication-card-hover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:clamp(1.25rem,3vw,1.7rem);background:rgba(5,72,48,.84);color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+  .publication-card:focus-within .card-body h2{color:var(--blue)}
+  .publication-card .publication-card-hover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:clamp(1.25rem,3vw,1.7rem);background:rgba(6,28,56,.86);color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
   .publication-card:focus-within .publication-card-hover{opacity:1;visibility:visible;pointer-events:auto}
   @media(hover:hover){
-    .publication-card:hover .card-body h2{color:#53e68a}
+    .publication-card:hover .card-body h2{color:var(--blue)}
     .publication-card:hover .publication-card-hover{opacity:1;visibility:visible;pointer-events:auto}
   }
   .publication-card .publication-hover-summary{margin:0;color:#fff;font-size:.92rem;line-height:1.7;text-shadow:0 1px 2px rgba(0,0,0,.12)}
   .publication-card .publication-hover-action{display:flex;flex-direction:column;align-items:center;align-self:center;gap:.45rem;color:#fff;font-size:.72rem;font-weight:800;text-decoration:none}
-  .publication-card .publication-hover-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#22aa5b;color:#fff;font-size:1rem;box-shadow:0 8px 18px rgba(0,0,0,.22)}
-  .publication-card .publication-hover-action:hover .publication-hover-icon,.publication-card .publication-hover-action:focus-visible .publication-hover-icon{background:#168a49}
+  .publication-card .publication-hover-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-size:1rem;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+  .publication-card .publication-hover-action:hover .publication-hover-icon,.publication-card .publication-hover-action:focus-visible .publication-hover-icon{background:#0f6f9e}
   .publication-card .publication-hover-action:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:12px}
   @media(prefers-reduced-motion:reduce){.publication-card .publication-card-hover,.publication-card .card-body h2{transition:none}}
 </style>  <link rel="stylesheet" href="assets/knowledge-hub-mobile.css">
