@@ -1,14 +1,3 @@
-# Temporarily disable the Knowledge Hub in production while it is under private review.
-/services /hub-unavailable.html 404
-/services.html /hub-unavailable.html 404
-/articles /hub-unavailable.html 404
-/articles.html /hub-unavailable.html 404
-/news-updates /hub-unavailable.html 404
-/news-updates.html /hub-unavailable.html 404
-/insights-resources /hub-unavailable.html 404
-/insights-resources.html /hub-unavailable.html 404
-/assets/knowledge-hub/* /hub-unavailable.html 404
-
-# Cloudflare Pages serves matching .html files at clean URLs automatically.
+# The Knowledge Hub pages and assets are excluded from production. Unmatched paths use /404.html.
 /nmdpra /NMPDRA 301
 /nmdpra.html /NMPDRA 301
