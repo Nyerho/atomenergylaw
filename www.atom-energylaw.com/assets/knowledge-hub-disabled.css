@@ -1,0 +1,17 @@
+/* Temporary production hide; this file will not be included in the private preview branch. */
+.nav-item-dropdown {
+  display: none !important;
+}
+
+#knowledge-hub-explorer,
+#homeHubExplorerPreview {
+  display: none !important;
+}
+
+footer .col-lg-4:has(
+  a[href$="articles.html"],
+  a[href$="news-updates.html"],
+  a[href$="insights-resources.html"]
+) {
+  display: none !important;
+}
